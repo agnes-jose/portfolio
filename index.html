@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agnes Jose | Talent Acquisition Specialist & HR Executive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1b2d42;
+      --navy3:  #243b55;
+      --gold:   #c9a84c;
+      --gold2:  #e8c96c;
+      --white:  #f9f9fb;
+      --muted:  #8b9ab0;
+      --card:   rgba(27,45,66,.55);
+      --glass:  rgba(255,255,255,.06);
+      --radius: 18px;
+      --trans:  .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── Animated background ─── */
+    #bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      backdrop-filter: blur(14px);
+      background: rgba(13,27,42,.75);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+      transition: var(--trans);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; position: relative;
+      transition: color var(--trans);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--gold);
+      transition: width var(--trans);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: .55rem 1.4rem;
+      border: 1.5px solid var(--gold);
+      border-radius: 50px; font-size: .82rem; font-weight: 600;
+      color: var(--gold); text-decoration: none;
+      transition: var(--trans);
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5% 4rem;
+    }
+    .hero-inner {
+      display: flex; align-items: center; gap: 6rem;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 50px; padding: .4rem 1rem;
+      font-size: .75rem; font-weight: 600;
+      color: var(--gold); letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 900; line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero-title .name-highlight { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted); line-height: 1.7;
+      max-width: 540px; margin-bottom: 2.5rem;
+    }
+    .hero-sub strong { color: var(--white); }
+    .typed-wrap {
+      font-size: 1.35rem; font-weight: 600; color: var(--gold);
+      min-height: 2rem; margin-bottom: 2rem;
+    }
+    .cursor { display: inline-block; width: 3px; height: 1.2em; background: var(--gold); margin-left: 3px; animation: blink .7s infinite; vertical-align: text-bottom; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .85rem 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); border-radius: 50px; font-weight: 700;
+      font-size: .9rem; text-decoration: none; letter-spacing: .04em;
+      box-shadow: 0 8px 30px rgba(201,168,76,.35);
+      transition: var(--trans);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(201,168,76,.5); }
+    .btn-secondary {
+      padding: .85rem 2rem;
+      border: 1.5px solid rgba(255,255,255,.2);
+      color: var(--white); border-radius: 50px; font-weight: 600;
+      font-size: .9rem; text-decoration: none;
+      transition: var(--trans); backdrop-filter: blur(6px);
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+    /* hero photo */
+    .hero-photo-wrap {
+      position: relative; flex-shrink: 0;
+    }
+    .hero-photo-ring {
+      width: 340px; height: 340px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+      padding: 4px; position: relative;
+      animation: spin-ring 12s linear infinite;
+    }
+    @keyframes spin-ring { to { transform: rotate(360deg); } }
+    .hero-photo-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--navy2); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      animation: spin-ring 12s linear infinite reverse;
+    }
+    .hero-photo-inner img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+    }
+    .hero-photo-inner .initials-avatar {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; font-weight: 900;
+      color: var(--gold); letter-spacing: .05em;
+    }
+    .float-badge {
+      position: absolute; display: flex; align-items: center; gap: .5rem;
+      background: rgba(13,27,42,.9); border: 1px solid rgba(201,168,76,.3);
+      border-radius: 50px; padding: .5rem 1rem;
+      backdrop-filter: blur(10px); font-size: .8rem; font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,.3);
+    }
+    .float-badge.b1 { bottom: 20px; left: -30px; animation: float1 4s ease-in-out infinite; }
+    .float-badge.b2 { top: 40px;    right: -30px; animation: float2 5s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+    .float-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf8a; }
+
+    /* ─── Section Shared ─── */
+    section { position: relative; z-index: 1; padding: 6rem 5%; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700;
+    }
+    .section-title span { color: var(--gold); }
+    .section-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px; margin: 1rem auto 0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ─── STATS STRIP ─── */
+    #stats { padding: 3rem 5%; background: rgba(27,45,66,.4); border-top: 1px solid rgba(201,168,76,.1); border-bottom: 1px solid rgba(201,168,76,.1); }
+    .stats-grid { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
+    .stat-card {
+      flex: 1; min-width: 160px; text-align: center;
+      background: var(--glass); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 1.75rem 1rem;
+      backdrop-filter: blur(12px);
+      transition: var(--trans);
+    }
+    .stat-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-4px); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: .78rem; color: var(--muted); margin-top: .4rem; font-weight: 500; letter-spacing: .06em; }
+
+    /* ─── ABOUT ─── */
+    #about { background: transparent; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-text p { font-size: 1.05rem; line-height: 1.85; color: rgba(249,249,251,.8); margin-bottom: 1.25rem; }
+    .about-text strong { color: var(--gold); }
+    .lang-grid { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .lang-chip {
+      padding: .45rem 1rem;
+      background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.25);
+      border-radius: 50px; font-size: .8rem; font-weight: 600;
+      color: var(--gold);
+    }
+    .lang-chip span { color: var(--muted); font-weight: 400; margin-left: .4rem; }
+    .interests-wrap { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+    .interest-item {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      background: var(--glass); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px; padding: 1rem 1.4rem;
+      font-size: .8rem; color: var(--muted); font-weight: 500;
+      transition: var(--trans);
+    }
+    .interest-item:hover { border-color: rgba(201,168,76,.4); color: var(--gold); transform: translateY(-3px); }
+    .interest-item .icon { font-size: 1.8rem; }
+    .about-visual { position: relative; }
+    .about-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); padding: 2rem;
+      backdrop-filter: blur(16px);
+    }
+    .about-card h3 { font-size: 1rem; color: var(--gold); margin-bottom: 1.5rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .edu-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .edu-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+    .edu-title { font-weight: 600; font-size: .95rem; }
+    .edu-school { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+    .edu-year { font-size: .75rem; color: var(--gold); margin-top: .2rem; font-weight: 600; }
+
+    /* ─── EXPERIENCE ─── */
+    #experience { background: rgba(27,45,66,.25); }
+    .timeline { max-width: 850px; margin: 0 auto; position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 3rem; }
+    .timeline-dot {
+      position: absolute; left: -2.45rem; top: .3rem;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--navy2); border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,.15);
+      transition: var(--trans);
+    }
+    .timeline-item:hover .timeline-dot { background: var(--gold); box-shadow: 0 0 0 6px rgba(201,168,76,.2); }
+    .timeline-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: var(--trans);
+    }
+    .timeline-card:hover { border-color: rgba(201,168,76,.3); transform: translateX(6px); }
+    .timeline-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
+    .timeline-role { font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .timeline-company { font-size: .85rem; color: var(--gold); font-weight: 600; margin-top: .2rem; }
+    .timeline-period {
+      padding: .3rem .8rem; background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.25); border-radius: 50px;
+      font-size: .75rem; font-weight: 600; color: var(--gold);
+      white-space: nowrap;
+    }
+    .timeline-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+    .timeline-list li { display: flex; gap: .75rem; align-items: flex-start; font-size: .88rem; color: rgba(249,249,251,.8); line-height: 1.6; }
+    .timeline-list li::before { content: '▸'; color: var(--gold); flex-shrink: 0; margin-top: .1rem; }
+    .impact-badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: rgba(76,175,138,.1); border: 1px solid rgba(76,175,138,.3);
+      border-radius: 50px; padding: .2rem .7rem;
+      font-size: .72rem; font-weight: 700; color: #4caf8a; margin-left: .5rem;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills { background: transparent; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+    .skill-group {
+      background: var(--card); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 2rem;
+      backdrop-filter: blur(12px); transition: var(--trans);
+    }
+    .skill-group:hover { border-color: rgba(201,168,76,.3); transform: translateY(-4px); }
+    .skill-group h3 { font-size: .85rem; font-weight: 700; color: var(--gold); margin-bottom: 1.5rem; letter-spacing: .1em; text-transform: uppercase; }
+    .skill-item { margin-bottom: 1.1rem; }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: .4rem; font-size: .83rem; font-weight: 500; }
+    .skill-pct { color: var(--gold); font-weight: 700; }
+    .skill-bar { height: 6px; background: rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; }
+    .skill-fill {
+      height: 100%; border-radius: 10px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      width: 0%; transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      padding: .35rem .85rem;
+      background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.2);
+      border-radius: 50px; font-size: .77rem; font-weight: 500; color: rgba(249,249,251,.75);
+      transition: var(--trans);
+    }
+    .tag:hover { background: rgba(201,168,76,.2); color: var(--gold); }
+
+    /* ─── ACCOMPLISHMENTS ─── */
+    #accomplishments { background: rgba(27,45,66,.25); }
+    .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .award-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 2rem;
+      backdrop-filter: blur(12px); transition: var(--trans);
+      position: relative; overflow: hidden;
+    }
+    .award-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+    }
+    .award-card:hover { border-color: rgba(201,168,76,.3); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .award-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .award-title { font-weight: 700; font-size: 1rem; margin-bottom: .5rem; }
+    .award-year { font-size: .75rem; color: var(--gold); font-weight: 700; letter-spacing: .08em; margin-bottom: .75rem; }
+    .award-desc { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CERTIFICATIONS ─── */
+    #certifications { background: transparent; }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; max-width: 1100px; margin: 0 auto; }
+    .cert-card {
+      background: var(--glass); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+      backdrop-filter: blur(10px); transition: var(--trans);
+      display: flex; align-items: flex-start; gap: .9rem;
+    }
+    .cert-card:hover { border-color: rgba(201,168,76,.35); transform: translateY(-3px); background: rgba(201,168,76,.06); }
+    .cert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+    .cert-name { font-size: .85rem; font-weight: 600; line-height: 1.4; }
+    .cert-year { font-size: .73rem; color: var(--gold); font-weight: 600; margin-top: .3rem; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: rgba(27,45,66,.25); }
+    .contact-wrap { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--glass); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      text-decoration: none; color: var(--white);
+      transition: var(--trans);
+    }
+    .contact-item:hover { border-color: rgba(201,168,76,.3); color: var(--gold); transform: translateX(4px); }
+    .contact-item .ci-icon { font-size: 1.2rem; width: 2rem; text-align: center; flex-shrink: 0; }
+    .contact-item .ci-label { font-size: .72rem; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .contact-item .ci-val { font-size: .88rem; font-weight: 500; margin-top: .1rem; }
+    .contact-form-wrap {
+      background: var(--card); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 2rem;
+      backdrop-filter: blur(14px);
+    }
+    .contact-form-wrap h4 { font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--gold); }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
+      padding: .85rem 1.1rem; font-size: .88rem; color: var(--white);
+      font-family: inherit; resize: none; transition: var(--trans);
+      outline: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); background: rgba(201,168,76,.05); }
+    .form-btn {
+      width: 100%; padding: .9rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); border: none; border-radius: 50px;
+      font-size: .9rem; font-weight: 700; cursor: pointer;
+      transition: var(--trans); letter-spacing: .04em;
+    }
+    .form-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,.4); }
+    .form-status {
+      margin-top: .85rem;
+      font-size: .82rem;
+      font-weight: 600;
+      min-height: 1.1rem;
+      text-align: center;
+    }
+    .form-status.success { color: #4caf8a; }
+    .form-status.error { color: #ff7a7a; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 2.5rem 5%;
+      border-top: 1px solid rgba(255,255,255,.06);
+      font-size: .8rem; color: var(--muted);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── Scroll reveal ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; gap: 3rem; text-align: center; }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-btns { justify-content: center; }
+      .hero-photo-ring { width: 240px; height: 240px; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      nav { padding: 1rem 4%; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .float-badge.b1, .float-badge.b2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated particle canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AJ.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#accomplishments">Awards</a></li>
+    <li><a href="#certifications">Certification</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/agnesjosetalentacqusition/" target="_blank" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <div class="hero-badge"><span></span> Available for Part-time &amp; Internships</div>
+      <h1 class="hero-title">
+        Hi, I'm<br>
+        <span class="name-highlight">Agnes Jose</span>
+      </h1>
+      <div class="typed-wrap" id="typed-output"><span class="cursor"></span></div>
+      <p class="hero-sub">
+        A <strong>passionate HR professional</strong> with 3.5+ years of experience in
+        Talent Acquisition, Recruitment Strategy &amp; Employee Engagement 
+        currently pursuing my <strong>MBA in Berlin</strong>.
+      </p>
+      <div class="hero-btns">
+        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap reveal">
+      <div class="hero-photo-ring">
+        <div class="hero-photo-inner">
+          <img src="IMG_2866.jpeg" alt="Agnes Jose" />
+        </div>
+      </div>
+      <div class="float-badge b1">
+        <div class="dot"></div>
+        <span>3.5+ Yrs Experience</span>
+      </div>
+      <div class="float-badge b2">
+        🌍 <span>7 Countries</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal"><div class="stat-num" data-count="70">0</div><div class="stat-label">% Applicant Quality Increase</div></div>
+    <div class="stat-card reveal"><div class="stat-num" data-count="40">0</div><div class="stat-label">% Retention Rate Boost</div></div>
+    <div class="stat-card reveal"><div class="stat-num" data-count="7">0</div><div class="stat-label">International Markets</div></div>
+    <div class="stat-card reveal"><div class="stat-num" data-count="12">0</div><div class="stat-label">Certifications Earned</div></div>
+    <div class="stat-card reveal"><div class="stat-num" data-count="3">0</div><div class="stat-label">Major Awards Won</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">The <span>Person</span> Behind the Profile</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid container">
+    <div class="about-text reveal">
+      <p>
+        I am a <strong>passionate and driven HR professional</strong> currently pursuing an MBA at the
+        <strong>Berlin School of Business and Innovation (BSBI)</strong>. With 3.5 years of hands-on experience,
+        I've built a strong foundation in recruitment, employee engagement, and HR operations.
+      </p>
+      <p>
+        I'm a <strong>LinkedIn enthusiast</strong> who thrives on connecting with professionals and exploring
+        talent strategies across global markets. My experience spans <strong>Germany, UK, Hong Kong, Netherlands,
+        Scotland, Kuwait, and India</strong> giving me a truly international perspective on talent.
+      </p>
+      <p>
+        I'm actively seeking <strong>part-time or internship opportunities</strong> in Berlin to leverage my skills
+        and contribute to innovative, people-centric organizations.
+      </p>
+
+      <h4 style="color:var(--gold);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-top:2rem;margin-bottom:.75rem;">Languages</h4>
+      <div class="lang-grid">
+        <div class="lang-chip">Malayalam <span>Native</span></div>
+        <div class="lang-chip">English <span>C1</span></div>
+        <div class="lang-chip">German <span>B2</span></div>
+        <div class="lang-chip">French <span>A2</span></div>
+      </div>
+
+      <h4 style="color:var(--gold);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-top:2rem;margin-bottom:.75rem;">Interests</h4>
+      <div class="interests-wrap">
+        <div class="interest-item"><span class="icon">🌿</span>Herbarium</div>
+        <div class="interest-item"><span class="icon">🎵</span>Music</div>
+        <div class="interest-item"><span class="icon">♟</span>Chess</div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-title">MBA – Business Administration</div>
+            <div class="edu-school">Concordia University of Chicago · BSBI, Berlin</div>
+            <div class="edu-year">2025 – Present · Germany</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-title">B.E. Electronics &amp; Communication</div>
+            <div class="edu-school">University, India</div>
+            <div class="edu-year">2017 – 2021 · India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card" style="margin-top:1.5rem;">
+        <h3>Based In</h3>
+        <div style="display:flex;align-items:center;gap:1rem;font-size:.95rem;">
+          <span style="font-size:2rem;">📍</span>
+          <div>
+            <div style="font-weight:600;">Buch, Berlin</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Germany · Open to remote &amp; hybrid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">Work Experience</div>
+    <h2 class="section-title">Professional <span>Journey</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-role">Recruitment Consultant</div>
+            <div class="timeline-company">SS Consulting · India</div>
+          </div>
+          <div class="timeline-period">2024 – 2025</div>
+        </div>
+        <ul class="timeline-list">
+          <li>Developed recruitment strategies that increased qualified applicants by <span class="impact-badge">↑ 70%</span></li>
+          <li>Utilized LinkedIn Recruiter and Boolean searches to source passive candidates across global markets.</li>
+          <li>International placements across<strong>Germany, UK, Hong Kong, Netherlands, Scotland, Kuwait &amp; India</strong>.</li>
+          <li>Conducted thorough candidate screenings, structured interviews, and complete onboarding processes.</li>
+          <li>Evaluated qualifications, skills, and cultural fit through behavioral assessments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-role">HR Executive</div>
+            <div class="timeline-company">Naval Inc · India</div>
+          </div>
+          <div class="timeline-period">2021 – 2022</div>
+        </div>
+        <ul class="timeline-list">
+          <li>Led HR team and coordinated end-to-end HR functions, achieving a <span class="impact-badge">↑ 40% retention</span></li>
+          <li>Spearheaded employee engagement initiatives and strategic HR planning across departments.</li>
+          <li>Collaborated with<strong>UNICEF/SOS Village, Google 360,McLaren</strong> aligning HR with humanitarian goals.</li>
+          <li>Managed full employee lifecycle: recruitment, training, onboarding, performance management, and termination.</li>
+          <li>Ensured HR policy compliance and maintained up-to-date organizational documentation.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">Expertise</div>
+    <h2 class="section-title">Skills &amp; <span>Competencies</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-group reveal">
+      <h3>Technical HR Skills</h3>
+      <div class="skill-item">
+        <div class="skill-top"><span>Talent Acquisition</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>LinkedIn Sourcing</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Boolean Search</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>IT / Non-IT Recruitment</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>AI in HR / SAP HCM</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Soft Skills</h3>
+      <div class="skill-item">
+        <div class="skill-top"><span>Communication</span><span class="skill-pct">97%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="97"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>People Management</span><span class="skill-pct">93%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="93"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Employee Engagement</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Decision Making</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Writing &amp; Reporting</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Recruitment Specialisms</h3>
+      <div class="tags-wrap">
+        <span class="tag">Active Recruitment</span>
+        <span class="tag">Passive Sourcing</span>
+        <span class="tag">Talent Management</span>
+        <span class="tag">HR Analytics</span>
+        <span class="tag">HR Generalist</span>
+        <span class="tag">Payroll</span>
+        <span class="tag">Onboarding</span>
+        <span class="tag">Structured Interviews</span>
+        <span class="tag">Cultural Fit Assessment</span>
+        <span class="tag">International Hiring</span>
+        <span class="tag">ChatGPT for HR</span>
+        <span class="tag">Neuroscience in Workplace</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACCOMPLISHMENTS -->
+<section id="accomplishments">
+  <div class="section-header reveal">
+    <div class="section-tag">Recognition</div>
+    <h2 class="section-title">Awards &amp; <span>Accomplishments</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="awards-grid container">
+    <div class="award-card reveal">
+      <div class="award-icon">🏆</div>
+      <div class="award-year">Q2 · 2024</div>
+      <div class="award-title">Top Recruiter of the Quarter</div>
+      <div class="award-desc">Awarded for closing the highest number of successful hires in a single quarter across the firm  a testament to exceptional speed and quality of delivery.</div>
+    </div>
+    <div class="award-card reveal">
+      <div class="award-icon">🔗</div>
+      <div class="award-year">2024</div>
+      <div class="award-title">LinkedIn Sourcing Champion</div>
+      <div class="award-desc">Recognized for innovative use of LinkedIn Recruiter and Boolean search techniques that resulted in a 70% rise in candidate quality.</div>
+    </div>
+    <div class="award-card reveal">
+      <div class="award-icon">🌍</div>
+      <div class="award-year">2021</div>
+      <div class="award-title">CSR Partnership Leader</div>
+      <div class="award-desc">Acknowledged for managing HR functions aligned with UNICEF/SOS Village projects, CRY, and other humanitarian initiatives  promoting social impact through HR.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <div class="section-tag">Learning</div>
+    <h2 class="section-title">Certifications &amp; <span>Training</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid container">
+    <div class="cert-card reveal"><span class="cert-icon">🤖</span><div><div class="cert-name">ChatGPT for HRs</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🎯</span><div><div class="cert-name">Talent Sourcing</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">💼</span><div><div class="cert-name">SAP HCM</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🔗</span><div><div class="cert-name">Empowering Mobility with LinkedIn &amp; Recruiter</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">✨</span><div><div class="cert-name">Using AI to Improve HR Practices</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🧠</span><div><div class="cert-name">Leveraging Neuroscience in Workplace</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🌟</span><div><div class="cert-name">Generative AI with HR</div><div class="cert-year">LinkedIn · 2024</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">📊</span><div><div class="cert-name">HR Generalist &amp; Payroll Training</div><div class="cert-year">2023</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🎓</span><div><div class="cert-name">Talent Acquisition Training Course</div><div class="cert-year">2023</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">📈</span><div><div class="cert-name">HR Analytics Training Course</div><div class="cert-year">2023</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🔍</span><div><div class="cert-name">HR Recruiting Training Course</div><div class="cert-year">2023</div></div></div>
+    <div class="cert-card reveal"><span class="cert-icon">🎤</span><div><div class="cert-name">Public Speaking Workshop</div><div class="cert-year">2020</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Let's Connect</div>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrap container">
+    <div class="contact-info reveal">
+      <h3>Let's Work Together</h3>
+      <p>I'm actively exploring part-time roles and internships in Berlin. If you're looking for a driven HR professional with global recruitment experience, I'd love to connect.</p>
+      <div class="contact-items">
+        <a href="https://www.linkedin.com/in/agnesjosetalentacqusition/" target="_blank" class="contact-item">
+          <span class="ci-icon">🔗</span>
+          <div><div class="ci-label">LinkedIn</div><div class="ci-val">Agnes Jose | LinkedIn</div></div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <span class="ci-icon">📍</span>
+          <div><div class="ci-label">Location</div><div class="ci-val">Berlin · Germany</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <h4>Send a Message</h4>
+      <form id="contact-form" action="https://formspree.io/f/xvzbdebw" method="POST">
+        <div class="form-group"><input type="text" name="name" placeholder="Your Name" required /></div>
+        <div class="form-group"><input type="email" name="email" placeholder="Your Email" required /></div>
+        <div class="form-group"><input type="text" name="subject" placeholder="Subject" /></div>
+        <div class="form-group"><textarea rows="4" name="message" placeholder="Your message..." required></textarea></div>
+        <button type="submit" class="form-btn" id="form-btn">Send Message ✉️</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; crafted with claude · <strong style="color:var(--gold)">Agnes Jose</strong> &copy; 2025 · Berlin, Germany</p>
+  <p style="margin-top:.4rem;font-size:.72rem;">Talent Acquisition Specialist &amp; HR Executive · <a href="https://www.linkedin.com/in/agnesjosetalentacqusition/" target="_blank">LinkedIn Profile</a></p>
+</footer>
+
+<script>
+/* ── Particle Canvas ── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function Particle() {
+  this.x = Math.random() * W;
+  this.y = Math.random() * H;
+  this.r = Math.random() * 1.5 + .3;
+  this.a = Math.random() * Math.PI * 2;
+  this.s = Math.random() * .4 + .1;
+  this.opacity = Math.random() * .5 + .1;
+}
+Particle.prototype.update = function() {
+  this.a += .005;
+  this.x += Math.cos(this.a) * this.s;
+  this.y += Math.sin(this.a) * this.s;
+  if (this.x < 0) this.x = W;
+  if (this.x > W) this.x = 0;
+  if (this.y < 0) this.y = H;
+  if (this.y > H) this.y = 0;
+};
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${p.opacity})`;
+    ctx.fill();
+    p.update();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ── Typed effect ── */
+const phrases = [
+  'Talent Acquisition Specialist',
+  'HR Executive & Strategist',
+  'LinkedIn Sourcing Champion',
+  'People & Culture Advocate',
+  'AI in HR Enthusiast'
+];
+let pi = 0, ci = 0, deleting = false, typed = '';
+const el = document.getElementById('typed-output');
+
+function renderTypedText(value) {
+  el.textContent = value;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.appendChild(cursor);
+}
+
+function typeLoop() {
+  const phrase = phrases[pi];
+  let delay = deleting ? 50 : 80;
+
+  if (!deleting) {
+    typed = phrase.slice(0, ci + 1);
+    ci++;
+    if (ci === phrase.length) {
+      deleting = true;
+      delay = 2000;
+    }
+  } else {
+    typed = phrase.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  renderTypedText(typed);
+  setTimeout(typeLoop, delay);
+}
+typeLoop();
+
+/* ── Scroll reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => ro.observe(r));
+
+/* ── Skill bars ── */
+const bars = document.querySelectorAll('.skill-fill');
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.pct + '%';
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .3 });
+bars.forEach(b => barObs.observe(b));
+
+/* ── Counter animation ── */
+const counters = document.querySelectorAll('[data-count]');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = +e.target.dataset.count;
+      let current = 0;
+      const step = target / 50;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        e.target.textContent = Math.round(current) + (target >= 40 ? '%' : '+');
+        if (current >= target) { e.target.textContent = target + (target >= 7 && target < 40 ? '+' : target >= 40 ? '%' : '+'); clearInterval(timer); }
+      }, 30);
+      cObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .4 });
+counters.forEach(c => cObs.observe(c));
+
+/* ── Form handler ── */
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const status = document.getElementById('form-status');
+  contactForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('form-btn');
+    if (status) {
+      status.textContent = '';
+      status.className = 'form-status';
+    }
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        contactForm.reset();
+        if (status) {
+          status.textContent = 'Message sent successfully! ✅';
+          status.className = 'form-status success';
+        }
+        btn.textContent = 'Send Message ✉️';
+        btn.disabled = false;
+      } else {
+        if (status) {
+          status.textContent = 'Send failed. Please try again.';
+          status.className = 'form-status error';
+        }
+        btn.textContent = 'Send Message ✉️';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      if (status) {
+        status.textContent = 'Send failed. Please try again.';
+        status.className = 'form-status error';
+      }
+      btn.textContent = 'Send Message ✉️';
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>

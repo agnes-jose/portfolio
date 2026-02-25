@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | Agnes Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy2: #1b2d42;
+      --gold: #c9a84c;
+      --white: #f9f9fb;
+      --muted: #8b9ab0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1b2d42 0%, #0d1b2a 55%);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(27, 45, 66, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .icon { font-size: 2.2rem; margin-bottom: .7rem; }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      color: var(--gold);
+      margin-bottom: .7rem;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+    a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--navy);
+      background: linear-gradient(135deg, #c9a84c, #e8c96c);
+      border-radius: 999px;
+      padding: .75rem 1.35rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">✅</div>
+    <h1>Thank you for your message!</h1>
+    <p>Your message has been sent successfully. I’ll get back to you soon.</p>
+    <a href="index.html">Back to Portfolio</a>
+  </main>
+</body>
+</html>
